@@ -4,7 +4,8 @@ from produtos import (
     listar_produtos,
     atualizar_produto,
     pesquisar_produto,
-    excluir_produto
+    excluir_produto,
+    consultar_produto
 )
 
 while True:
@@ -14,6 +15,7 @@ while True:
     print("3 - Pesquisar produto")
     print("4 - Atualizar produto")
     print("5 - Excluir produto")
+    print("6 - Consultar produto")
     print("0 - Sair")
     print("========================================")
 
@@ -33,6 +35,9 @@ while True:
 
     elif opcao == "5":
         excluir_produto()
+
+    elif opcao == "6":
+        consultar_produto()
 
     elif opcao == "0":
         print("Encerrando o sistema...")

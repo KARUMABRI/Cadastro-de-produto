@@ -247,3 +247,32 @@ def excluir_produto():
         cursor.close()
         conexao.close()
 
+
+def consultar_produto():
+    conexao = conectar()
+
+    if conexao is None:
+        return
+
+    cursor = conexao.cursor()
+
+    try:
+        id_produto = obter_inteiro("Digite o ID do produto: ", minimo=1)
+
+        sql = "SELECT * FROM produtos WHERE id = %s"
+        cursor.execute(sql, (id_produto,))
+
+        produto = cursor.fetchone()
+
+        if produto:
+            exibir_produto(produto)
+        else:
+            print("Produto não encontrado.")
+
+    except Exception as erro:
+        print(f"Erro ao consultar produto: {erro}")
+
+    finally:
+        cursor.close()
+        conexao.close()
+
